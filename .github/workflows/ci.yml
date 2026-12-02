@@ -36,6 +36,8 @@ jobs:
           node --check lib/branch-protection.mjs
           node --check bin/verify-workspace-config.mjs
           node --check lib/workspace-config.mjs
+          node --check bin/merge-and-tag-release.mjs
+          node --check lib/merge-and-tag-release.mjs
 
       - name: Help works
         run: |
@@ -43,6 +45,7 @@ jobs:
           node bin/build-updater-manifest.mjs --help
           node bin/apply-branch-protection.mjs --help
           node bin/verify-workspace-config.mjs --help
+          node bin/merge-and-tag-release.mjs --help
 
       # Smoke: dry-run renders without an LLM call. Uses the repo's own tags
       # if any exist; otherwise creates synthetic ones so the script has
