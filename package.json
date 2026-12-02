@@ -20,7 +20,8 @@
     "build-updater-manifest": "bin/build-updater-manifest.mjs",
     "apply-branch-protection": "bin/apply-branch-protection.mjs",
     "verify-workspace-config": "bin/verify-workspace-config.mjs",
-    "init-workspace-config": "bin/init-workspace-config.mjs"
+    "init-workspace-config": "bin/init-workspace-config.mjs",
+    "merge-and-tag-release": "bin/merge-and-tag-release.mjs"
   },
   "files": [
     "bin/",
@@ -37,7 +38,7 @@
   },
   "scripts": {
     "lint": "biome lint .",
-    "smoke": "node bin/rewrite-release-notes.mjs --help && node bin/build-updater-manifest.mjs --help && node bin/apply-branch-protection.mjs --help && node bin/verify-workspace-config.mjs --help && node bin/init-workspace-config.mjs --help",
+    "smoke": "node bin/rewrite-release-notes.mjs --help && node bin/build-updater-manifest.mjs --help && node bin/apply-branch-protection.mjs --help && node bin/verify-workspace-config.mjs --help && node bin/init-workspace-config.mjs --help && node bin/merge-and-tag-release.mjs --help",
     "test": "node --test test/*.mjs"
   },
   "devDependencies": {

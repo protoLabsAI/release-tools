@@ -285,6 +285,39 @@ See [`docs/branch-protection-defaults.md`](./docs/reference/branch-protection-de
 for the full rationale, the "when not to use the defaults" list, and the flag
 reference.
 
+## Merge and tag a release PR
+
+`merge-and-tag-release` merges a reviewed release PR pinned to the exact head
+sha that was reviewed, then tags the merge commit. It replaces the multi-step
+"merge with `--match-head-commit`, then tag" instructions in release skills
+with one deterministic call that stops at the first failed check.
+
+```bash
+# Check everything, merge nothing
+npx @protolabsai/release-tools merge-and-tag-release \
+  --repo protoLabsAI/myrepo --pr 123 \
+  --sha 0123456789abcdef0123456789abcdef01234567 \
+  --tag v1.4.0 --dry-run
+
+# Merge (squash by default) and tag
+npx @protolabsai/release-tools merge-and-tag-release \
+  --repo protoLabsAI/myrepo --pr 123 \
+  --sha 0123456789abcdef0123456789abcdef01234567 \
+  --tag v1.4.0 [--method squash|merge|rebase]
+# stdout: {"pr":123,"merged_sha":"<merge commit>","tag":"v1.4.0"}
+```
+
+It refuses (exit 1, reason on stderr) unless the PR is `OPEN`, its
+`headRefOid` equals `--sha`, its `mergeStateStatus` is `CLEAN`, the tag does
+not already exist on the remote, and the `package.json` / `pyproject.toml`
+version equals the tag without its `v` — checked on the PR head before merging
+and again on the merge commit before tagging. The merge runs
+`gh pr merge <n> --<method> --match-head-commit <sha>`; the annotated tag is
+created at the merge commit (not the PR head) through the GitHub API, so no
+local checkout is needed. `--dry-run` does every read and check and prints what
+it would do, with no merge and no tag. Uses the authenticated `gh` CLI
+(`GH_TOKEN` / `GITHUB_TOKEN` honoured).
+
 ## Workspace config standard
 
 `verify-workspace-config` checks a repo against the protoLabs baseline for
@@ -367,6 +400,7 @@ node bin/rewrite-release-notes.mjs --help
 node bin/build-updater-manifest.mjs --help
 node bin/apply-branch-protection.mjs --help
 node bin/verify-workspace-config.mjs --help
+node bin/merge-and-tag-release.mjs --help
 npm test
 ```
 
